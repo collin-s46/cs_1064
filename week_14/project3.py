@@ -12,7 +12,7 @@ def main():
     ''' Runs the hotel reservation program's main menu.
     This function has no parameters and returns no value. '''
 
-    all_reservations = []
+    all_reservations = {}
 
     print("Welcome to the Python hotel reservation system!\n")
     while True:
@@ -75,7 +75,7 @@ def calculate_reservation_total(room_type, nights, age):
     return total_cost
 
 
-def create_reservation():
+def create_reservation(all_reservations):
     ''' Gets reservation information from the user and prints the total cost,
     and returns the reservation information in a list.
     This function has no parameters and returns no value. '''
@@ -95,8 +95,20 @@ def create_reservation():
     total_cost = calculate_reservation_total(room_type, nights, age)
     print(f"\nThe cost of this reservation for {first_name} {last_name} is ${total_cost:.2f}.\n")
 
+
     reservation = [first_name, last_name, room_type, nights, age]
-    return reservation
+
+    reservation_id = get_new_reservation_id(all_reservations)
+    all_reservations[reservation_id] = reservation
+
+
+    # all_reservations["reservation_id"] = get_new_reservation_id(all_reservations)
+    
+    return all_reservations
+    
+
+
+
 
 
 def print_menu():
