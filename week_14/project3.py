@@ -144,24 +144,27 @@ def save_reservations(all_reservations):
         print('There was an error saving the data.')
 
 def load_reservations():
-    ''' Loads and returns reservations from reservations.txt in a list. 
+    ''' Loads and returns reservations from reservations.txt in a dictionary.
     This function has no parameters. '''
 
-    all_reservations = []
+    all_reservations = {}
 
     try:
-        input_file = open('reservations.txt', 'r')
-        for line in input_file:
-            r = line.split()
-            r[3] = int(r[3])
-            r[4] = int(r[4])
-            all_reservations.append(r)
-        input_file.close()
+        with open('reservations.txt', 'r') as input_file:
+            for line in input_file:
+                reservation_id, first_name, last_name, room_type, nights, age = line.split()
+                all_reservations[reservation_id] = [
+                    first_name,
+                    last_name,
+                    room_type,
+                    int(nights),
+                    int(age)
+                ]
         print('Data loaded successfully')
         return all_reservations
-    except:
-        print('There was an error laoding the data.')
-        return []
+    except (OSError, ValueError):
+        print('There was an error loading the data.')
+        return {}
 
 def get_new_reservation_id(all_reservations):
     id_prefix = 'PHS-734-'
