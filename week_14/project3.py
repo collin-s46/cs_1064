@@ -27,10 +27,14 @@ def main():
         elif first_option == 2:
             view_reservations(all_reservations)
         elif first_option == 3:
-            save_reservations(all_reservations)
+            edit_reservation(all_reservations)
         elif first_option == 4:
+            delete_reservation(all_reservations)
+        elif first_option == 5:
+            save_reservations(all_reservations)
+        elif first_option == 6:
             all_reservations = load_reservations()
-        elif first_option == 5: 
+        elif first_option == 7: 
             print('\nNow exiting program. Thanks for visiting!')
             break
         else:
@@ -102,9 +106,11 @@ def print_menu():
     print("Select an option from the following menu:")
     print('1. Create a reservation')
     print('2. View reservations')
-    print('3. Save reservations')
-    print('4. Load reservations')
-    print('5. Exit the program\n')
+    print('3. Edit reservation')
+    print('4. Delete reservation')
+    print('5. Save reservations')
+    print('6. Load reservations')
+    print('7. Exit the program\n')
 
 def view_reservations(all_reservations):
     ''' Prints every reservations in the all_reservations list. 
