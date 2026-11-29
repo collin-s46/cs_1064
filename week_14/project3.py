@@ -118,24 +118,25 @@ def print_menu():
     print('7. Exit the program\n')
 
 def view_reservations(all_reservations):
-    ''' Prints every reservations in the all_reservations list. 
+    ''' Prints every reservation in the all_reservations dictionary.
     This function returns no value. '''
 
     print('Current reservations:\n')
-    for r in all_reservations:
+    for reservation_id, r in all_reservations.items():
+        print(f'Reservation ID: {reservation_id}')
         print(f'Guest: {r[0]} {r[1]} (age {r[4]})')
         print(f'Room type: {r[2]}')
         print(f'Number of nights: {r[3]}\n')
 
 
 def save_reservations(all_reservations):
-    ''' Saves the all_reservations list to a reservations.txt.
+    ''' Saves the all_reservations dictionary to a reservations.txt.
     This function returns no value. '''
 
     try: 
         output_file = open('reservations.txt', 'w')
-        for r in all_reservations:
-            reservation_line = r[0] + ' ' + r[1] + ' ' + r[2] + ' ' + str(r[3]) + ' ' + str(r[4]) + '\n'
+        for reservation_id, r in all_reservations.items():
+            reservation_line = reservation_id + ' ' + r[0] + ' ' + r[1] + ' ' + r[2] + ' ' + str(r[3]) + ' ' + str(r[4]) + '\n'
             output_file.write(reservation_line)
         output_file.close()
         print('Data saved successfully.')
