@@ -1,3 +1,4 @@
+import random
 '''
 Project 1 - Hotel Reservation System (Part 1) - Spring 2026  
 Author: Collin Steele, collinsteele
@@ -21,8 +22,7 @@ def main():
 
         if first_option == 1: 
             print('\n--------------------------------------------------\n')
-            reservation = create_reservation()
-            all_reservations.append(reservation)
+            all_reservations = create_reservation(all_reservations)
             print('--------------------------------------------------\n')
         elif first_option == 2:
             view_reservations(all_reservations)
@@ -93,23 +93,16 @@ def create_reservation(all_reservations):
     age = int(input("What is the age of the primary guest? "))
 
     total_cost = calculate_reservation_total(room_type, nights, age)
-    print(f"\nThe cost of this reservation for {first_name} {last_name} is ${total_cost:.2f}.\n")
+    print(f"\nThe cost of this reservation for {first_name} {last_name} is ${total_cost:.2f}.")
 
 
     reservation = [first_name, last_name, room_type, nights, age]
 
     reservation_id = get_new_reservation_id(all_reservations)
     all_reservations[reservation_id] = reservation
-
-
-    # all_reservations["reservation_id"] = get_new_reservation_id(all_reservations)
+    print(f'The reservation ID is {reservation_id}\n')
     
     return all_reservations
-    
-
-
-
-
 
 def print_menu():
     ''' Prints the five hotel reservation menu options.
@@ -168,6 +161,15 @@ def load_reservations():
     except:
         print('There was an error laoding the data.')
         return []
+
+def get_new_reservation_id(all_reservations):
+    id_prefix = 'PHS-734-'
+    reservation_id = id_prefix + str(random.randint(100, 999))
+
+    while reservation_id in all_reservations:
+        reservation_id = id_prefix + str(random.randint(100, 999))
+
+    return reservation_id
 
 
 if __name__ == '__main__':
