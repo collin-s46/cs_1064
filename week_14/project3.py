@@ -1,10 +1,10 @@
 import random
 '''
-Project 1 - Hotel Reservation System (Part 1) - Spring 2026  
+Project 3 - Hotel Reservation System (Part 3) - Spring 2026  
 Author: Collin Steele, collinsteele
 
-This program simulates a hotel reservation system. The program presents an intial system for user interaction with basic input values. 
-The program asks for value like, name, age, number of nights. Then the program computes and prints the total cost of the users stay.
+This program lets users create, view, edit, delete, save, and load hotel reservations through a menu.
+It calculates each reservation’s total based on the room type, number of nights, age-based discounts, and tax.
 
 I have neither given or received unauthorized assistance on this assignment.
 Signed:  Collin Steele
