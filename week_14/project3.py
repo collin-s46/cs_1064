@@ -29,7 +29,7 @@ def main():
         elif first_option == 3:
             edit_reservation(all_reservations)
         elif first_option == 4:
-            delete_reservation(all_reservations)
+            all_reservations = delete_reservation(all_reservations)
         elif first_option == 5:
             save_reservations(all_reservations)
         elif first_option == 6:
@@ -127,6 +127,19 @@ def view_reservations(all_reservations):
         print(f'Guest: {r[0]} {r[1]} (age {r[4]})')
         print(f'Room type: {r[2]}')
         print(f'Number of nights: {r[3]}\n')
+
+
+def delete_reservation(all_reservations):
+    ''' Prompts for a reservation ID, deletes it if found, and returns the dictionary. '''
+
+    reservation_id = input('What is the reservation ID to delete? ')
+    if reservation_id not in all_reservations:
+        print('That reservation ID does not exist.')
+        return all_reservations
+
+    del all_reservations[reservation_id]
+    print('That reservation has been deleted.')
+    return all_reservations
 
 
 def save_reservations(all_reservations):
