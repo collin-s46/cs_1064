@@ -77,8 +77,8 @@ def calculate_reservation_total(room_type, nights, age):
 
 def create_reservation(all_reservations):
     ''' Gets reservation information from the user and prints the total cost,
-    and returns the reservation information in a list.
-    This function has no parameters and returns no value. '''
+    and returns the reservation information in a dictionary.
+    This function takes all_reservations as a parameter. '''
 
     print('Creating new reservation...')
     first_name = input("What is the guest's first name? ")
@@ -105,7 +105,7 @@ def create_reservation(all_reservations):
     return all_reservations
 
 def print_menu():
-    ''' Prints the five hotel reservation menu options.
+    ''' Prints the seven hotel reservation menu options.
     This function has no parameters and returns no value. '''
 
     print("Select an option from the following menu:")
