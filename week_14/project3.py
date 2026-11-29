@@ -132,11 +132,12 @@ def view_reservations(all_reservations):
 def edit_reservation(all_reservations):
     ''' Updates the room type and number of nights and returns the dictionary. '''
 
-    reservation_id = input('What is the reservation ID to edit? ')
+    reservation_id = input('Enter the reservation ID you wish to edit: ')
     if reservation_id not in all_reservations:
         print('That reservation ID does not exist.')
         return all_reservations
 
+    print('Modifying reservation: ')
     room_type = input('What type of room (single, double, king, suite)? ')
     valid_room_types = ['single', 'double', 'king', 'suite']
     while room_type not in valid_room_types:
@@ -148,7 +149,7 @@ def edit_reservation(all_reservations):
     all_reservations[reservation_id] = [first_name, last_name, room_type, nights, age]
 
     total_cost = calculate_reservation_total(room_type, nights, age)
-    print(f'\nThe cost of this reservation for {first_name} {last_name} is ${total_cost:.2f}.')
+    print(f'\nThe updated cost of this reservation is ${total_cost:.2f}.')
     return all_reservations
 
 
