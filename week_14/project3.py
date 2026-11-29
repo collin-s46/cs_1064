@@ -27,7 +27,7 @@ def main():
         elif first_option == 2:
             view_reservations(all_reservations)
         elif first_option == 3:
-            edit_reservation(all_reservations)
+            all_reservations = edit_reservation(all_reservations)
         elif first_option == 4:
             all_reservations = delete_reservation(all_reservations)
         elif first_option == 5:
@@ -127,6 +127,29 @@ def view_reservations(all_reservations):
         print(f'Guest: {r[0]} {r[1]} (age {r[4]})')
         print(f'Room type: {r[2]}')
         print(f'Number of nights: {r[3]}\n')
+
+
+def edit_reservation(all_reservations):
+    ''' Updates the room type and number of nights and returns the dictionary. '''
+
+    reservation_id = input('What is the reservation ID to edit? ')
+    if reservation_id not in all_reservations:
+        print('That reservation ID does not exist.')
+        return all_reservations
+
+    room_type = input('What type of room (single, double, king, suite)? ')
+    valid_room_types = ['single', 'double', 'king', 'suite']
+    while room_type not in valid_room_types:
+        room_type = input('Invalid room type. Please reenter: ')
+
+    nights = int(input('How many nights? '))
+    reservation = all_reservations[reservation_id]
+    first_name, last_name, _, _, age = reservation
+    all_reservations[reservation_id] = [first_name, last_name, room_type, nights, age]
+
+    total_cost = calculate_reservation_total(room_type, nights, age)
+    print(f'\nThe cost of this reservation for {first_name} {last_name} is ${total_cost:.2f}.')
+    return all_reservations
 
 
 def delete_reservation(all_reservations):
